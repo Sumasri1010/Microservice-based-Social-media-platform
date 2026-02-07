@@ -1,0 +1,109 @@
+📘 Project Documentation
+
+Microservices-Based Social Media Platform
+
+1. Project Overview:
+The Microservices-Based Social Media Platform is a distributed application designed using modern microservices architecture.
+The goal of this project is to demonstrate how scalable, resilient, and loosely-coupled services can be built for a real-world social media system.
+
+Objectives:
+Design a modular social media platform using microservices
+Enable independent development and deployment of services
+Implement service discovery, API routing, and fault tolerance
+Use message queues for asynchronous communication
+Containerize the entire system for easy deployment
+
+Setup Instructions:
+Prerequisites:
+ Java 17
+ Maven
+ Docker & Docker Compose
+ Git
+Steps:
+1.Clone the project repository
+git clone <repository-url>
+2.Navigate to the root directory
+cd microservices-social-media
+3.Build all services
+mvn clean package
+4.Start the system using Docker Compose
+docker-compose up --build
+5.Access services:
+ Eureka Dashboard: http://localhost:8761
+ API Gateway: http://localhost:8080
+ RabbitMQ Console: http://localhost:15672
+
+Code Structure
+microservices-social-media/
+│
+├── config-server/
+│   └── Centralized configuration management
+│
+├── eureka-server/
+│   └── Service discovery and registration
+│
+├── api-gateway/
+│   └── Single entry point for all client requests
+│
+├── user-service/
+│   └── User management and profiles
+│
+├── post-service/
+│   └── Posts and feed handling
+│
+├── notification-service/
+│   └── Notifications using message queues
+│
+├── chat-service/
+│   └── Real-time messaging
+│
+├── media-service/
+│   └── Media upload and retrieval
+│
+├── docker-compose.yml
+└── README.md
+
+Visual Documentation:
+Screenshots Included
+Eureka Server showing registered microservices
+API Gateway routing requests to services
+Successful service responses (User, Post, Chat, Media)
+RabbitMQ management dashboard
+Docker containers running all services
+(Screenshots demonstrate that services are live, registered, and communicating successfully.) Technical Details:
+Architecture
+Microservices Architecture
+Spring Boot & Spring Cloud
+API Gateway Pattern
+Service Discovery (Eureka)
+Circuit Breaker for fault tolerance
+Asynchronous Messaging (RabbitMQ/Kafka)
+
+Communication
+REST APIs for synchronous communication
+Message queues for asynchronous events
+
+Configuration
+Centralized configuration using Spring Cloud Config
+Environment-specific configuration support
+
+Resilience
+Circuit breaker pattern prevents cascading failures
+Independent scaling of services
+
+Testing Evidence:
+
+Test Coverage
+Unit tests for service controllers
+Integration tests for inter-service communication
+API testing using Postman
+Manual validation via API Gateway
+
+Sample Test Cases
+User service returns user data successfully
+Post service accessible through API Gateway
+Notification service consumes messages from queue
+Services automatically re-register on restart
+
+✅ Conclusion
+This project successfully demonstrates a real-world microservices-based social media platform with scalable architecture, fault tolerance, and containerized deployment. It follows industry best practices and is suitable for academic submission, interviews, and portfolio projects.
