@@ -1,0 +1,26 @@
+microservices-social-media/
+├── docker-compose.yml
+├── config-server/
+│   ├── Dockerfile
+│   └── src/main/java/com/config/ConfigServerApplication.java
+├── eureka-server/
+│   ├── Dockerfile
+│   └── src/main/java/com/eureka/EurekaServerApplication.java
+├── api-gateway/
+│   ├── Dockerfile
+│   └── src/main/java/com/gateway/ApiGatewayApplication.java
+├── user-service/
+│   ├── Dockerfile
+│   └── src/main/java/com/user/UserServiceApplication.java
+├── post-service/
+│   ├── Dockerfile
+│   └── src/main/java/com/post/PostServiceApplication.java
+├── notification-service/
+│   ├── Dockerfile
+│   └── src/main/java/com/notification/NotificationServiceApplication.java
+├── chat-service/
+│   ├── Dockerfile
+│   └── src/main/java/com/chat/ChatServiceApplication.java
+├── media-service/
+│   ├── Dockerfile
+│   └── src/main/java/com/media/MediaServiceApplication.java

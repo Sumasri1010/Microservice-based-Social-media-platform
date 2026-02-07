@@ -1,0 +1,53 @@
+# docker-compose.yml
+version: "3.8"
+services:
+  config-server:
+    build: ./config-server
+    ports: ["8888:8888"]
+
+  eureka-server:
+    build: ./eureka-server
+    ports: ["8761:8761"]
+
+  api-gateway:
+    build: ./api-gateway
+    ports: ["8080:8080"]
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports: ["5672:5672","15672:15672"]
+
+  user-service:
+    build: ./user-service
+
+  post-service:
+    build: ./post-service
+
+  notification-service:
+    build: ./notification-service
+
+  chat-service:
+    build: ./chat-service
+
+  media-service:
+    build: ./media-service
+
+
+
+# Dockerfile (same for all services)
+FROM openjdk:17
+COPY target/app.jar app.jar
+ENTRYPOINT ["java","-jar","/app.jar"]
+
+
+# api-gateway application.yml
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: user
+          uri: lb://USER-SERVICE
+          predicates: [ Path=/users/** ]
+        - id: post
+          uri: lb://POST-SERVICE
+          predicates: [ Path=/posts/** ]
